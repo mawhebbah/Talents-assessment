@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم الموهبة - Mawhebah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #0f172a, #1e293b, #0f172a);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #93c5fd;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .error {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .radio-group {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .radio-group:hover {
+            border-color: #2c5aa0;
+            background: #f0f7ff;
+        }
+        
+        .radio-group input[type="radio"] {
+            margin-left: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .button {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            background: #1e3a8a;
+        }
+        
+        .button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .button-group .button {
+            flex: 1;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .score-box {
+            background: #f0f7ff;
+            border-left: 4px solid #2c5aa0;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px;
+            display: inline-block;
+            min-width: 150px;
+        }
+        
+        .score-box .score-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        
+        .score-box .score-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin: 10px 0;
+        }
+        
+        .score-box .score-level {
+            font-size: 12px;
+            color: #2c5aa0;
+            font-weight: 600;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-right: 4px solid;
+        }
+        
+        .alert-success {
+            background: #f0fdf4;
+            border-color: #16a34a;
+            color: #166534;
+        }
+        
+        .alert-error {
+            background: #fef2f2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(to right, #2c5aa0, #1e3a8a);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .question-number {
+            background: #2c5aa0;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .program-item {
+            background: #f0f7ff;
+            border-right: 4px solid #2c5aa0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        
+        .program-item .name {
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .program-item .description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        
+        .program-item .meta {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .admin-table th {
+            background: #f1f5f9;
+            padding: 12px;
+            text-align: right;
+            border-bottom: 2px solid #cbd5e1;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .success-message h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .video-container {
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+        }
+        
+        .button-secondary {
+            background: #64748b;
+        }
+        
+        .button-secondary:hover {
+            background: #475569;
+        }
+        
+        .button-success {
+            background: #16a34a;
+        }
+        
+        .button-success:hover {
+            background: #15803d;
+        }
+
+        .admin-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .admin-btn:hover {
+            background: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>تقييم الموهبة</h1>
+            <p>منصة Mawhebah - اكتشف مواهبك وخطط تطورك</p>
+        </div>
+
+        <!-- الصفحة 0: معلومات المشارك -->
+        <div id="page0" class="card">
+            <h2>معلومات المشارك</h2>
+            <div class="form-group">
+                <label>البريد الإلكتروني *</label>
+                <input type="email" id="email" placeholder="example@email.com">
+                <div id="emailError" class="error"></div>
+            </div>
+            <div class="form-group">
+                <label>الاسم الثلاثي *</label>
+                <input type="text" id="name" placeholder="اسمك الكامل">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف *</label>
+                <input type="tel" id="phone" placeholder="+966...">
+            </div>
+            <button class="button" onclick="nextPage(0)">متابعة</button>
+        </div>
+
+        <!-- الصفحة 1: فيديو -->
+        <div id="page1" class="card hidden">
+            <h2>فيديو التعريف بالنفس (اختياري)</h2>
+            <button id="recordBtn" class="button" onclick="startRecording()" style="background: #dc2626;">● بدء التسجيل</button>
+            <button id="stopBtn" class="button" onclick="stopRecording()" style="background: #dc2626; display:none;">إيقاف التسجيل</button>
+            <div class="video-container" id="videoContainer" style="display:none;">
+                <video id="video" autoplay muted></video>
+            </div>
+            <video id="recordedVideo" controls style="display:none; width:100%; max-height:400px;"></video>
+            <div id="videoControls" style="display:none; margin-top:10px;">
+                <button class="button" onclick="deleteVideo()">حذف الفيديو</button>
+                <button class="button button-secondary" onclick="startRecording()">إعادة التسجيل</button>
+            </div>
+            <div class="button-group">
+                <button class="button button-secondary" onclick="prevPage(1)">رجوع</button>
+                <button class="button" onclick="nextPage(1)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 2: أسئلة متعددة -->
+        <div id="page2" class="card hidden">
+            <h2>الأسئلة - اختيار من متعدد</h2>
+            <p style="color: #64748b; margin-bottom: 20px;">30 دقيقة - 6 أسئلة</p>
+            <div id="mcQuestionsContainer"></div>
+            <div class="button-group">
+                <button class="button button-secondary" onclick="prevPage(2)">رجوع</button>
+                <button class="button" onclick="nextPage(2)">التالي</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 3: أسئلة مفتوحة -->
+        <div id="page3" class="card hidden">
+            <h2>الأسئلة المفتوحة</h2>
+            <div id="openQuestionsContainer"></div>
+            <div class="button-group">
+                <button class="button button-secondary" onclick="prevPage(3)">رجوع</button>
+                <button class="button button-success" onclick="submitAssessment()">إرسال</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 4: النتائج -->
+        <div id="page4" class="card hidden">
+            <div class="success-message">
+                <h2>شكراً لك! 🎉</h2>
+                <div id="successAlert" class="alert alert-success hidden"></div>
+                <div id="scoresContainer"></div>
+                <div id="programsContainer"></div>
+                <button class="button" onclick="downloadReport()">تحميل التقرير</button>
+                <button class="button button-secondary" onclick="location.reload()">إعادة الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر الإدارة -->
+    <button class="admin-btn" onclick="toggleAdmin()">👤</button>
+
+    <!-- لوحة التحكم -->
+    <div id="adminPanel" class="card hidden" style="position: fixed; top: 20px; right: 20px; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; z-index: 1000;">
+        <button onclick="toggleAdmin()" style="float: left; background: none; border: none; font-size: 20px; cursor: pointer;">✕</button>
+        <h2>لوحة التحكم</h2>
+        <div class="form-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور">
+        </div>
+        <button class="button" onclick="adminLogin()">دخول</button>
+        <div id="adminContent" style="display: none;">
+            <button class="button button-secondary" onclick="exportCSV()">تصدير CSV</button>
+            <table class="admin-table" id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>البريد</th>
+                        <th>المعدل</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // البيانات
+        const questions = {
+            multiple: [
+                { id: 1, text: 'عندما تواجه مشكلة معقدة، ما الذي تفعله أولاً؟', options: ['أحللها إلى أجزاء صغيرة', 'أطلب النصيحة', 'أتجاهلها', 'أنتقل لشيء آخر'] },
+                { id: 2, text: 'كيف تتعامل مع الفشل؟', options: ['أتعلم من الأخطاء', 'أشعر باليأس', 'ألوم الآخرين', 'أتجنب المحاولة'] },
+                { id: 3, text: 'في العمل الجماعي، دورك:؟', options: ['قائد يوجه الفريق', 'مستمع جيد', 'منفذ فقط', 'لا أفضل العمل الجماعي'] },
+                { id: 4, text: 'عند تخطيط مشروع، تركز على:؟', options: ['الأهداف والخطوات', 'البدء مباشرة', 'مراقبة الآخرين', 'الاعتماد على الحظ'] },
+                { id: 5, text: 'كيف تقيم مهاراتك؟', options: ['أعرف نقاطي القوية والضعيفة', 'لا أفكر كثيراً', 'أعتقد أنني الأفضل', 'أشعر أنني أقل'] },
+                { id: 6, text: 'عندما تقدم فكرة جديدة:؟', options: ['حماس وثقة', 'خوف من الحكم', 'عدم معرفة من أين', 'لا أحد يريد أفكاري'] }
+            ],
+            open: [
+                { id: 7, text: 'صف أكثر أفكارك إبداعية', criterion: 'الإبداع' },
+                { id: 8, text: 'حدثنا عن مشروع خططت له وأنجزته', criterion: 'التخطيط' },
+                { id: 9, text: 'اشرح موقفاً تعاونت فيه مع فريق', criterion: 'التعاون' },
+                { id: 10, text: 'ما أكبر درس تعلمته عن نفسك؟', criterion: 'الوعي الذاتي' }
+            ]
+        };
+
+        const programs = {
+            creativity: [
+                { name: 'برنامج الابتكار والتصميم', duration: '8 أسابيع' },
+                { name: 'ورشة الأفكار الجديدة', duration: '4 أسابيع' }
+            ],
+            planning: [
+                { name: 'برنامج إدارة المشاريع', duration: '10 أسابيع' },
+                { name: 'دورة التخطيط الفعال', duration: '8 أسابيع' }
+            ],
+            collaboration: [
+                { name: 'برنامج العمل الجماعي', duration: '8 أسابيع' },
+                { name: 'دورة قيادة الفرق', duration: '10 أسابيع' }
+            ],
+            awareness: [
+                { name: 'برنامج تطوير الذات', duration: '12 أسبوع' },
+                { name: 'دورة القيادة الشخصية', duration: '10 أسابيع' }
+            ]
+        };
+
+        let currentPage = 0;
+        let answers = {};
+        let usedEmails = JSON.parse(localStorage.getItem('usedEmails') || '[]');
+        let submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+        let mediaRecorder;
+        let recordedBlob;
+        let adminMode = false;
+
+        // تهيئة الصفحة
+        function initPage() {
+            renderMCQuestions();
+            renderOpenQuestions();
+            showPage(0);
+        }
+
+        function renderMCQuestions() {
+            const container = document.getElementById('mcQuestionsContainer');
+            container.innerHTML = questions.multiple.map((q, idx) => `
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <div class="question-number">${idx + 1}</div>
+                        <h3>${q.text}</h3>
+                    </div>
+                    ${q.options.map((opt, optIdx) => `
+                        <label class="radio-group">
+                            <input type="radio" name="q${q.id}" value="${optIdx}" onchange="answers['${q.id}'] = '${optIdx}'">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function renderOpenQuestions() {
+            const container = document.getElementById('openQuestionsContainer');
+            container.innerHTML = questions.open.map((q, idx) => `
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <div class="question-number">${idx + 1}</div>
+                        <div>
+                            <h3>${q.text}</h3>
+                            <p style="font-size: 12px; color: #2c5aa0; margin-top: 5px;">معيار: ${q.criterion}</p>
+                        </div>
+                    </div>
+                    <textarea id="q${q.id}" onchange="answers['${q.id}'] = this.value" placeholder="اكتب إجابتك..."></textarea>
+                </div>
+            `).join('');
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('[id^="page"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`page${page}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function nextPage(page) {
+            if (page === 0) {
+                const email = document.getElementById('email').value.toLowerCase();
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                
+                if (usedEmails.includes(email)) {
+                    document.getElementById('emailError').textContent = 'هذا البريد مسجل بالفعل';
+                    return;
+                }
+                if (!email || !name || !phone) {
+                    alert('يرجى ملء جميع الحقول');
+                    return;
+                }
+                answers.email = email;
+                answers.name = name;
+                answers.phone = phone;
+            }
+            
+            if (page === 2) {
+                const allAnswered = questions.multiple.every(q => document.querySelector(`input[name="q${q.id}"]:checked`));
+                if (!allAnswered) {
+                    alert('يرجى الإجابة على جميع الأسئلة');
+                    return;
+                }
+                questions.multiple.forEach(q => {
+                    answers[q.id] = parseInt(document.querySelector(`input[name="q${q.id}"]:checked`).value);
+                });
+            }
+            
+            currentPage = page + 1;
+            showPage(currentPage);
+        }
+
+        function prevPage(page) {
+            currentPage = page - 1;
+            showPage(currentPage);
+        }
+
+        // تسجيل الفيديو
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+                document.getElementById('videoContainer').style.display = 'block';
+                document.getElementById('recordBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'block';
+                
+                const chunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = e => chunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    recordedBlob = new Blob(chunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(recordedBlob);
+                    const recordedVid = document.getElementById('recordedVideo');
+                    recordedVid.src = url;
+                    recordedVid.style.display = 'block';
+                    document.getElementById('videoControls').style.display = 'block';
+                    stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorder.start();
+            } catch (e) {
+                alert('لا يمكن الوصول للكاميرا. تأكد من السماح بالأذونات.');
+            }
+        }
+
+        function stopRecording() {
+            mediaRecorder.stop();
+            document.getElementById('recordBtn').style.display = 'block';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('videoContainer').style.display = 'none';
+        }
+
+        function deleteVideo() {
+            recordedBlob = null;
+            document.getElementById('recordedVideo').style.display = 'none';
+            document.getElementById('videoControls').style.display = 'none';
+        }
+
+        // حساب النتائج
+        function calculateScores() {
+            const creativity = Math.min(100, (answers[6] === 0 ? 40 : answers[6] === 1 ? 25 : 10) + (answers[1] === 0 ? 10 : 5));
+            const planning = Math.min(100, (answers[4] === 0 ? 40 : answers[4] === 1 ? 20 : 10) + (answers[3] === 0 ? 10 : 5));
+            const collaboration = Math.min(100, (answers[2] === 0 ? 45 : answers[2] === 1 ? 30 : 15) + 10);
+            const awareness = Math.min(100, (answers[5] === 0 ? 40 : answers[5] === 1 ? 20 : 10) + (answers[1] === 0 ? 10 : 5));
+            
+            return { creativity, planning, collaboration, awareness };
+        }
+
+        // إرسال الاختبار
+        function submitAssessment() {
+            const allAnswered = questions.open.every(q => answers[q.id]?.trim());
+            if (!allAnswered) {
+                alert('يرجى الإجابة على جميع الأسئلة');
+                return;
+            }
+
+            const scores = calculateScores();
+            const avg = Math.round((scores.creativity + scores.planning + scores.collaboration + scores.awareness) / 4);
+            
+            const submission = {
+                ...answers,
+                scores,
+                timestamp: new Date().toLocaleString('ar-SA')
+            };
+
+            submissions.push(submission);
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            usedEmails.push(answers.email);
+            localStorage.setItem('usedEmails', JSON.stringify(usedEmails));
+
+            displayResults(scores, avg);
+            currentPage = 4;
+            showPage(4);
+
+            // إرسال البريد
+            sendEmail(submission, scores);
+        }
+
+        function displayResults(scores, avg) {
+            const scoresHtml = `
+                <div style="margin: 30px 0; text-align: center;">
+                    <h3>نتائجك</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div class="score-box">
+                            <div class="score-label">الإبداع</div>
+                            <div class="score-value">${scores.creativity}%</div>
+                            <div class="score-level">${scores.creativity >= 70 ? 'مرتفع' : scores.creativity >= 40 ? 'متوسط' : 'منخفض'}</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-label">التخطيط</div>
+                            <div class="score-value">${scores.planning}%</div>
+                            <div class="score-level">${scores.planning >= 70 ? 'مرتفع' : scores.planning >= 40 ? 'متوسط' : 'منخفض'}</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-label">التعاون</div>
+                            <div class="score-value">${scores.collaboration}%</div>
+                            <div class="score-level">${scores.collaboration >= 70 ? 'مرتفع' : scores.collaboration >= 40 ? 'متوسط' : 'منخفض'}</div>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-label">الوعي الذاتي</div>
+                            <div class="score-value">${scores.awareness}%</div>
+                            <div class="score-level">${scores.awareness >= 70 ? 'مرتفع' : scores.awareness >= 40 ? 'متوسط' : 'منخفض'}</div>
+                        </div>
+                    </div>
+                    <div class="score-box" style="width: 200px; margin: 30px auto;">
+                        <div class="score-label">المعدل العام</div>
+                        <div class="score-value">${avg}%</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('scoresContainer').innerHTML = scoresHtml;
+
+            const recommendedPrograms = [];
+            if (scores.creativity >= 70) recommendedPrograms.push(...programs.creativity);
+            if (scores.planning >= 70) recommendedPrograms.push(...programs.planning);
+            if (scores.collaboration >= 70) recommendedPrograms.push(...programs.collaboration);
+            if (scores.awareness >= 70) recommendedPrograms.push(...programs.awareness);
+
+            const programsHtml = `
+                <div style="margin-top: 30px;">
+                    <h3>البرامج المرشحة</h3>
+                    ${recommendedPrograms.map(p => `
+                        <div class="program-item">
+                            <div class="name">${p.name}</div>
+                            <div class="meta">⏱️ ${p.duration}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('programsContainer').innerHTML = programsHtml;
+            document.getElementById('successAlert').innerHTML = 'تم إرسال التقرير إلى بريدك الإلكتروني بنجاح!';
+            document.getElementById('successAlert').classList.remove('hidden');
+        }
+
+        function sendEmail(submission, scores) {
+            const text = `
+مرحباً ${submission.name},
+
+تقرير تقييم الموهبة الخاص بك:
+
+النتائج:
+- الإبداع: ${scores.creativity}%
+- التخطيط: ${scores.planning}%
+- التعاون: ${scores.collaboration}%
+- الوعي الذاتي: ${scores.awareness}%
+
+المعدل العام: ${Math.round((scores.creativity + scores.planning + scores.collaboration + scores.awareness) / 4)}%
+
+سيتواصل معك فريق Mawhebah قريباً.
+            `;
+
+            const mailtoLink = `mailto:${submission.email}?subject=تقرير تقييم الموهبة&body=${encodeURIComponent(text)}`;
+            window.open(mailtoLink);
+        }
+
+        function downloadReport() {
+            const scores = calculateScores();
+            const avg = Math.round((scores.creativity + scores.planning + scores.collaboration + scores.awareness) / 4);
+            const content = `
+تقرير تقييم الموهبة
+==================
+
+الاسم: ${answers.name}
+البريد: ${answers.email}
+الهاتف: ${answers.phone}
+التاريخ: ${new Date().toLocaleString('ar-SA')}
+
+النتائج:
+- الإبداع: ${scores.creativity}%
+- التخطيط: ${scores.planning}%
+- التعاون: ${scores.collaboration}%
+- الوعي الذاتي: ${scores.awareness}%
+
+المعدل العام: ${avg}%
+            `;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `تقرير_${answers.name}.txt`;
+            link.click();
+        }
+
+        function toggleAdmin() {
+            document.getElementById('adminPanel').classList.toggle('hidden');
+        }
+
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'mawhebah2024') {
+                adminMode = true;
+                document.getElementById('adminContent').style.display = 'block';
+                displaySubmissions();
+            } else {
+                alert('كلمة المرور غير صحيحة');
+            }
+        }
+
+        function displaySubmissions() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = submissions.map(s => {
+                const avg = Math.round((s.scores.creativity + s.scores.planning + s.scores.collaboration + s.scores.awareness) / 4);
+                return `<tr>
+                    <td>${s.name}</td>
+                    <td>${s.email}</td>
+                    <td>${avg}%</td>
+                    <td>${s.timestamp}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function exportCSV() {
+            let csv = 'الاسم,البريد,المعدل,التاريخ\n';
+            submissions.forEach(s => {
+                const avg = Math.round((s.scores.creativity + s.scores.planning + s.scores.collaboration + s.scores.awareness) / 4);
+                csv += `${s.name},${s.email},${avg},${s.timestamp}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `نتائج_${Date.now()}.csv`;
+            link.click();
+        }
+
+        // البداية
+        initPage();
+    </script>
+</body>
+</html>
